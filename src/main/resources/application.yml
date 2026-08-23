@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: loyalty-platform
+  profiles:
+    default: local
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+info:
+  app:
+    name: Loyalty Migration Platform
+    description: Enterprise loyalty-platform migration backend
+    version: 0.0.1-SNAPSHOT
